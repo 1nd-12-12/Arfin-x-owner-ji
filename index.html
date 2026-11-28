@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFRINN — A World of Her Own</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold:#d6b77a;
+  --cream:#f4e9d5;
+  --wine:#541c2c;
+  --black:#080706;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:var(--black);
+ color:var(--cream);
+ font-family:Montserrat,sans-serif;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";
+ position:fixed;inset:0;
+ pointer-events:none;z-index:10;
+ opacity:.12;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+}
+.loader{
+ position:fixed;inset:0;z-index:100;
+ background:#080706;display:flex;
+ align-items:center;justify-content:center;
+ flex-direction:column;
+ animation:loaderOut 1s ease 2s forwards;
+}
+.loader h1{
+ font:italic 50px 'Cormorant Garamond';
+ letter-spacing:12px;color:var(--gold);
+}
+.loader p{font-size:9px;letter-spacing:5px;margin-top:15px}
+@keyframes loaderOut{to{opacity:0;visibility:hidden}}
+nav{
+ position:absolute;top:0;width:100%;
+ padding:28px 7%;display:flex;
+ justify-content:space-between;align-items:center;
+ z-index:20;
+ border-bottom:1px solid #ffffff12;
+}
+.logo{font:italic 28px 'Cormorant Garamond';letter-spacing:5px;color:var(--gold)}
+.owner{font-size:9px;letter-spacing:4px;color:var(--gold)}
+nav a{color:#e9dfce;text-decoration:none;font-size:9px;letter-spacing:2px}
+.hero{
+ min-height:100svh;display:flex;
+ flex-direction:column;justify-content:center;
+ align-items:center;text-align:center;
+ position:relative;overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 50%,#55233145,transparent 55%),
+ linear-gradient(180deg,#080706,#12090c 70%,#080706);
+ padding:120px 20px 80px;
+}
+.orbit{
+ position:absolute;width:min(80vw,550px);
+ aspect-ratio:1;border:1px solid #d6b77a20;
+ border-radius:50%;animation:rotate 45s linear infinite;
+}
+.orbit:before{
+ content:"";position:absolute;inset:12%;
+ border:1px solid #d6b77a18;border-radius:50%;
+}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.eyebrow{
+ color:var(--gold);letter-spacing:6px;
+ font-size:9px;margin-bottom:35px;
+}
+.hero h1{
+ font:500 clamp(65px,16vw,155px) 'Cormorant Garamond';
+ letter-spacing:8px;line-height:.9;
+ background:linear-gradient(110deg,#8d6939,#fff0c5,#b38c50);
+ color:transparent;background-clip:text;
+ position:relative;
+ animation:rise 1.8s ease both;
+}
+@keyframes rise{
+ from{opacity:0;transform:translateY(45px);filter:blur(12px)}
+ to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+.hero .subtitle{
+ font:italic 24px 'Cormorant Garamond';
+ margin-top:30px;color:#d9c4a4;
+}
+.ownerline{
+ margin-top:48px;color:var(--gold);
+ letter-spacing:5px;font-size:10px;
+}
+.scroll{
+ position:absolute;bottom:30px;
+ font-size:9px;letter-spacing:4px;color:#a58b66;
+}
+.scroll:after{
+ content:"";display:block;height:35px;width:1px;
+ background:var(--gold);margin:15px auto 0;
+}
+section{
+ padding:115px 8%;position:relative;
+ text-align:center;
+}
+.number{color:var(--gold);font-size:10px;letter-spacing:5px}
+.section-title{
+ font:italic clamp(40px,8vw,75px) 'Cormorant Garamond';
+ font-weight:400;margin:25px 0;color:var(--cream);
+}
+.gold{color:var(--gold)}
+.story{
+ max-width:650px;margin:auto;
+ font:20px/1.9 'Cormorant Garamond';
+ color:#c8b9a5;
+}
+.story em{color:var(--gold)}
+.divider{
+ width:65px;height:1px;
+ background:var(--gold);margin:35px auto;
+}
+.card-wrap{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:18px;margin-top:55px;
+}
+.card{
+ min-height:270px;padding:35px 20px;
+ border:1px solid #d6b77a35;
+ background:linear-gradient(145deg,#231319,#0d0b0a);
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ transition:.5s;
+}
+.card:hover{
+ transform:translateY(-12px);
+ border-color:var(--gold);
+ box-shadow:0 20px 70px #000;
+}
+.card span{font-size:28px;color:var(--gold)}
+.card h3{
+ font:italic 30px 'Cormorant Garamond';
+ margin:20px 0;
+}
+.card p{font-size:10px;line-height:2;color:#b4a28d}
+.owner-stamp{
+ display:inline-block;
+ padding:13px 24px;
+ border:1px solid var(--gold);
+ color:var(--gold);
+ font-size:9px;letter-spacing:5px;
+ margin-top:40px;
+}
+.surprise{
+ background:radial-gradient(ellipse,#35121e,#080706 70%);
+}
+.reveal{
+ display:none;
+ max-width:650px;margin:40px auto 0;
+ font:italic 27px/1.7 'Cormorant Garamond';
+ color:var(--gold);
+ animation:rise 1s ease;
+}
+button{
+ border:1px solid var(--gold);
+ color:var(--gold);
+ background:transparent;
+ padding:17px 34px;
+ font:10px Montserrat;
+ letter-spacing:3px;
+ cursor:pointer;
+ transition:.4s;
+}
+button:hover{
+ background:var(--gold);color:#080706;
+ box-shadow:0 0 40px #d6b77a50;
+}
+.final{
+ min-height:80vh;display:flex;
+ justify-content:center;align-items:center;
+ flex-direction:column;
+ background:linear-gradient(180deg,#080706,#1c0c11,#080706);
+}
+.final h2{
+ font:italic clamp(45px,10vw,95px) 'Cormorant Garamond';
+ color:var(--gold);
+}
+.final p{
+ font:italic 23px 'Cormorant Garamond';
+ margin-top:25px;color:#d6c5ae;
+}
+footer{
+ text-align:center;padding:40px 15px;
+ border-top:1px solid #d6b77a25;
+}
+footer p{font-size:9px;letter-spacing:3px;line-height:2.5;color:#a58b66}
+footer strong{color:var(--gold)}
+.reveal-on{
+ opacity:0;transform:translateY(35px);
+ transition:1s ease;
+}
+.reveal-on.visible{opacity:1;transform:translateY(0)}
+@media(max-width:650px){
+ nav{padding:22px 6%}
+ nav a{font-size:8px}
+ .hero h1{letter-spacing:4px}
+ section{padding:90px 7%}
+ .card-wrap{grid-template-columns:1fr}
+ .card{min-height:210px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader">
+ <h1>AFRINN</h1>
+ <p>AN EXPERIENCE BY ARYAN</p>
+</div>
+
+<nav>
+ <div class="logo">AFRINN.</div>
+ <a href="#story">HER WORLD</a>
+ <div class="owner">OWNERJI ♛</div>
+</nav>
+
+<main>
+<div class="hero">
+ <div class="orbit"></div>
+ <div class="eyebrow">A NAME THAT DESERVES ITS OWN UNIVERSE</div>
+ <h1>AFRINN</h1>
+ <div class="subtitle">Some people are simply unforgettable.</div>
+ <div class="ownerline">A LITTLE WORLD CREATED BY ARYAN</div>
+ <div class="scroll">DISCOVER HER WORLD</div>
+</div>
+
+<section id="story">
+ <div class="reveal-on">
+  <div class="number">CHAPTER I — HER EXISTENCE</div>
+  <h2 class="section-title">Not just a name.<br><span class="gold">An entire feeling.</span></h2>
+  <div class="divider"></div>
+  <p class="story">
+   There are names you hear, and then there are names
+   that stay with you.
+   <em>Afrinn</em> belongs to the second kind.
+   A little mystery, a little magic,
+   and a beauty that doesn't need an explanation.
+  </p>
+  <div class="owner-stamp">RESERVED FOR OWNERJI ♛</div>
+ </div>
+</section>
+
+<section>
+ <div class="reveal-on">
+  <div class="number">CHAPTER II — THE DETAILS</div>
+  <h2 class="section-title">Her kind of <span class="gold">magic.</span></h2>
+  <div class="card-wrap">
+   <div class="card">
+    <span>✧</span>
+    <h3>Elegance</h3>
+    <p>Grace that speaks without saying a word.</p>
+   </div>
+   <div class="card">
+    <span>♡</span>
+    <h3>Unspoken</h3>
+    <p>Some feelings are too beautiful for words.</p>
+   </div>
+   <div class="card">
+    <span>♛</span>
+    <h3>One of One</h3>
+    <p>Never ordinary. Never replaceable.</p>
+   </div>
+  </div>
+  <div class="owner-stamp">THE WORLD OF OWNERJI</div>
+ </div>
+</section>
+
+<section class="surprise">
+ <div class="reveal-on">
+  <div class="number">CHAPTER III — A LITTLE SECRET</div>
+  <h2 class="section-title">Something just <span class="gold">for you.</span></h2>
+  <p class="story">
+   Behind all this luxury, there is one simple thought.
+   Some people deserve something made with a little extra heart.
+  </p>
+  <div class="divider"></div>
+  <button onclick="openSecret()">UNWRAP YOUR SURPRISE ✧</button>
+  <div class="reveal" id="secret">
+   "If this world were a beautiful story,<br>
+   Afrinn, you'd be its favourite chapter."<br><br>
+   <span style="font-size:15px;letter-spacing:3px">
+    WITH LOVE — ARYAN ♡
+   </span>
+  </div>
+  <div class="owner-stamp">OWNERJI'S PRIVATE MOMENT</div>
+ </div>
+</section>
+
+<section class="final">
+ <div class="number">THE FINAL CHAPTER</div>
+ <h2>AFRINN.</h2>
+ <p>Not everyone gets their own universe.</p>
+ <div class="divider"></div>
+ <p style="font-size:12px;letter-spacing:4px">BUT YOU DO, OWNERJI. ♛</p>
+ <div class="owner-stamp">CREATED WITH LOVE BY ARYAN</div>
+</section>
+</main>
+
+<footer>
+ <p>AFRINN — A WORLD OF HER OWN</p>
+ <p>DESIGNED WITH LOVE BY <strong>ARYAN</strong></p>
+ <p>EXCLUSIVE ACCESS • OWNERJI ♛</p>
+ <p>© 2026 — ALL FEELINGS RESERVED.</p>
+</footer>
+
+<script>
+function openSecret(){
+ const box=document.getElementById("secret");
+ box.style.display="block";
+ box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+  }
+ });
+},{threshold:.15});
+
+document.querySelectorAll(".reveal-on").forEach(el=>{
+ observer.observe(el);
+});
+</script>
+
+</body>
+</html>
